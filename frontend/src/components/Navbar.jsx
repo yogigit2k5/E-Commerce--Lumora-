@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { Link } from "react-router-dom";
+
 import {
     Search,
     UserRound,
@@ -10,23 +12,42 @@ import {
     Sparkles
 } from "lucide-react";
 
+import { useAuth } from "../context/auth";
+import { useShop } from "../context/shop";
+
 function Navbar({ onSearch }) {
+
+    const { user } = useAuth();
+
+    const {
+        cart,
+        wishlist
+    } = useShop();
 
     const [search, setSearch] = useState("");
     const [menuOpen, setMenuOpen] = useState(false);
 
     const handleSearch = (event) => {
+
         event.preventDefault();
+
         onSearch(search.trim());
+
         setMenuOpen(false);
     };
 
     return (
+
         <>
+
             <div className="announcement">
+
                 <Sparkles size={14} />
-                Discover your glow — exclusive beauty offers
+
+                Free shipping on orders of ₹999 or more
+
                 <Sparkles size={14} />
+
             </div>
 
             <header className="navbar">
@@ -40,35 +61,50 @@ function Navbar({ onSearch }) {
                     {menuOpen ? <X /> : <Menu />}
                 </button>
 
-                <a href="#" className="logo">
-                    LUMORA<span>.</span>
-                </a>
-
-                <nav className={menuOpen
-                    ? "nav-links open"
-                    : "nav-links"}>
-
-                    <a href="#" onClick={() => {
-                        onSearch("");
+                <Link
+                    to="/"
+                    className="logo"
+                    onClick={() => {
+                        setSearch("");
                         setMenuOpen(false);
-                    }}>
+                    }}
+                >
+                    LUMORA<span>.</span>
+                </Link>
+
+                <nav className={
+                    menuOpen
+                        ? "nav-links open"
+                        : "nav-links"
+                }>
+
+                    <Link
+                        to="/"
+                        onClick={() => setMenuOpen(false)}
+                    >
                         Home
-                    </a>
+                    </Link>
 
-                    <a href="#products"
-                        onClick={() => setMenuOpen(false)}>
+                    <Link
+                        to="/shop"
+                        onClick={() => setMenuOpen(false)}
+                    >
                         Shop
-                    </a>
+                    </Link>
 
-                    <a href="#categories"
-                        onClick={() => setMenuOpen(false)}>
+                    <Link
+                        to="/#categories"
+                        onClick={() => setMenuOpen(false)}
+                    >
                         Categories
-                    </a>
+                    </Link>
 
-                    <a href="#offers"
-                        onClick={() => setMenuOpen(false)}>
+                    <Link
+                        to="/#offers"
+                        onClick={() => setMenuOpen(false)}
+                    >
                         Offers
-                    </a>
+                    </Link>
 
                 </nav>
 
@@ -76,18 +112,13 @@ function Navbar({ onSearch }) {
                     className="search-box"
                     onSubmit={handleSearch}
                 >
+
                     <input
                         type="search"
                         placeholder="Find your glow..."
                         aria-label="Search products"
                         value={search}
-                        onChange={(e) => {
-                            setSearch(e.target.value);
-
-                            if (!e.target.value) {
-                                onSearch("");
-                            }
-                        }}
+                        onChange={e => setSearch(e.target.value)}
                     />
 
                     <button
@@ -96,40 +127,66 @@ function Navbar({ onSearch }) {
                     >
                         <Search size={19} />
                     </button>
+
                 </form>
 
                 <div className="nav-icons">
 
-                    <button
-                        className="icon-button"
-                        title="Account — coming in Phase 4"
-                        aria-label="Account, coming soon"
-                        disabled
+                    <Link
+                        to={user ? "/profile" : "/login"}
+                        className="icon-button account-link"
+                        aria-label="My account"
+                        title={user?.name || "Sign in"}
                     >
+
                         <UserRound size={22} />
-                    </button>
 
-                    <button
-                        className="icon-button"
-                        title="Wishlist — coming in Phase 6"
-                        aria-label="Wishlist, coming soon"
-                        disabled
+                        {user && (
+                            <span className="account-dot" />
+                        )}
+
+                    </Link>
+
+                    <Link
+                        to="/wishlist"
+                        className="icon-button nav-counter"
+                        aria-label={`Wishlist, ${wishlist.length} items`}
                     >
+
                         <Heart size={22} />
-                    </button>
 
-                    <button
-                        className="icon-button"
-                        title="Cart — coming in Phase 6"
-                        aria-label="Cart, coming soon"
-                        disabled
+                        {wishlist.length > 0 && (
+
+                            <span className="counter-badge">
+                                {wishlist.length}
+                            </span>
+
+                        )}
+
+                    </Link>
+
+                    <Link
+                        to="/cart"
+                        className="icon-button nav-counter"
+                        aria-label={`Cart, ${cart.count} items`}
                     >
+
                         <ShoppingBag size={22} />
-                    </button>
+
+                        {cart.count > 0 && (
+
+                            <span className="counter-badge">
+                                {cart.count}
+                            </span>
+
+                        )}
+
+                    </Link>
 
                 </div>
 
             </header>
+
         </>
     );
 }

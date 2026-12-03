@@ -1,31 +1,22 @@
-import { categoryColors } from "../services/categoryColors";
+import { useState } from "react";
+
+import { Link } from "react-router-dom";
+
 import {
-    Heart,
     Star,
-    ShoppingBag,
-    Droplets,
-    Sparkles,
-    Flower2,
-    Brush,
-    Waves
+    Sparkles
 } from "lucide-react";
 
-const categoryIcons = {
-    "Skincare": Droplets,
-    "Makeup": Sparkles,
-    "Haircare": Waves,
-    "Fragrance": Flower2,
-    "Body Care": Heart,
-    "Beauty Tools": Brush
-};
+import { categoryColors } from "../services/categoryColors";
+import { getProductImage } from "../services/productImages";
 
-
+import ShoppingActions from "./ShoppingActions";
 
 function ProductCard({ product }) {
 
-    const category = product.category?.name || "Beauty";
+    const [imageError, setImageError] = useState(false);
 
-    const Icon = categoryIcons[category] || Sparkles;
+    const category = product.category?.name || "Beauty";
 
     const discount = product.originalPrice > product.price
         ? Math.round(
@@ -34,6 +25,7 @@ function ProductCard({ product }) {
         : 0;
 
     return (
+
         <article className="product-card">
 
             <div
@@ -45,40 +37,57 @@ function ProductCard({ product }) {
             >
 
                 {discount > 0 && (
+
                     <span className="discount-badge">
                         -{discount}%
                     </span>
+
                 )}
 
-                <button
-                    className="wishlist-button"
-                    aria-label="Wishlist, coming soon"
-                    title="Available in Phase 6"
-                    disabled
+                <ShoppingActions
+                    product={product}
+                    mode="wishlist"
+                />
+
+                <Link
+                    to={`/product/${product._id}`}
+                    className="product-image-link"
                 >
-                    <Heart size={19} />
-                </button>
 
-                {product.image ? (
-                    <img
-                        src={product.image}
-                        alt={product.name}
-                        loading="lazy"
-                    />
-                ) : (
-                    <div className="product-art">
+                    {!imageError ? (
 
-                        <div className="art-glow" />
+                        <img
+                            src={getProductImage(product)}
+                            alt={product.image
+                                ? product.name
+                                : `${category} illustration`}
+                            loading="lazy"
+                            onError={() => setImageError(true)}
+                        />
 
-                        <div className="art-bottle">
-                            <span className="bottle-cap" />
-                            <Icon size={35} strokeWidth={1.3} />
-                            <strong>LUMORA</strong>
-                            <small>{category}</small>
+                    ) : (
+
+                        <div className="product-art">
+
+                            <div className="art-glow" />
+
+                            <div className="art-bottle">
+
+                                <span className="bottle-cap" />
+
+                                <Sparkles size={35} />
+
+                                <strong>LUMORA</strong>
+
+                                <small>{category}</small>
+
+                            </div>
+
                         </div>
 
-                    </div>
-                )}
+                    )}
+
+                </Link>
 
             </div>
 
@@ -88,14 +97,20 @@ function ProductCard({ product }) {
                     {category}
                 </span>
 
-                <h3>{product.name}</h3>
+                <Link to={`/product/${product._id}`}>
+
+                    <h3>{product.name}</h3>
+
+                </Link>
 
                 <div className="product-rating">
+
                     <Star size={15} />
 
                     {product.numReviews > 0
-                        ? `${product.rating} (${product.numReviews})`
+                        ? `${product.rating.toFixed(1)} (${product.numReviews})`
                         : "Not yet reviewed"}
+
                 </div>
 
                 <div className="product-prices">
@@ -105,9 +120,9 @@ function ProductCard({ product }) {
                     </strong>
 
                     {product.originalPrice > product.price && (
-                        <del>
-                            ₹{product.originalPrice.toLocaleString("en-IN")}
-                        </del>
+
+                        <del>₹{product.originalPrice}</del>
+
                     )}
 
                 </div>
@@ -124,14 +139,7 @@ function ProductCard({ product }) {
 
                     </span>
 
-                    <button
-                        className="add-cart-button"
-                        aria-label="Add to cart, coming soon"
-                        title="Available in Phase 6"
-                        disabled
-                    >
-                        <ShoppingBag size={18} />
-                    </button>
+                    <ShoppingActions product={product} />
 
                 </div>
 

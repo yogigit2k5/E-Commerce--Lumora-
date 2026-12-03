@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import {
@@ -440,7 +441,17 @@ function Home({ search }) {
                     strokeWidth={0.8}
                     aria-hidden="true"
                 />
+            <div className="view-all-container">
 
+    <Link
+        to="/shop"
+        className="primary-button"
+    >
+        View All Products
+        <ArrowRight size={18} />
+    </Link>
+
+</div>
             </section>
 
         </main>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
     Sparkles,
     Heart
@@ -12,9 +13,9 @@ function Footer() {
 
                 <div className="footer-brand">
 
-                    <a href="#" className="logo">
-                        LUMORA<span>.</span>
-                    </a>
+    <Link to="/" className="logo">
+        LUMORA<span>.</span>
+    </Link>
 
                     <p>
                         Beauty that celebrates you.
@@ -30,20 +31,26 @@ function Footer() {
                 </div>
 
                 <div>
-                    <h3>Explore</h3>
-                    <a href="#">Home</a>
-                    <a href="#categories">Categories</a>
-                    <a href="#products">Featured Products</a>
-                    <a href="#offers">Offers</a>
-                </div>
+    <h3>Explore</h3>
+
+    <Link to="/">Home</Link>
+
+    <Link to="/#categories">Categories</Link>
+
+    <Link to="/shop">Shop All Products</Link>
+
+    <Link to="/#offers">Offers</Link>
+</div>
 
                 <div>
-                    <h3>Our Collection</h3>
-                    <a href="#categories">Skincare</a>
-                    <a href="#categories">Makeup</a>
-                    <a href="#categories">Haircare</a>
-                    <a href="#categories">Fragrance</a>
-                </div>
+    <h3>Our Collection</h3>
+
+    <Link to="/shop">Skincare & Beauty</Link>
+
+    <Link to="/#categories">Browse Categories</Link>
+
+    <Link to="/shop?maxPrice=500">Under ₹500</Link>
+</div>
 
                 <div>
                     <h3>About LUMORA</h3>
