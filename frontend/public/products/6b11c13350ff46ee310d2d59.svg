@@ -1,0 +1,67 @@
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 500 560">
+
+            <defs>
+                <linearGradient id="packaging"
+                    x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#FFFFFF"/>
+                    <stop offset="1" stop-color="#A98BCB"/>
+                </linearGradient>
+            </defs>
+
+            <rect width="500" height="560"
+                fill="#E9DDFB"/>
+
+            <circle cx="250" cy="245" r="190"
+                fill="white" opacity=".22"/>
+
+            <ellipse cx="250" cy="442"
+                rx="160" ry="20"
+                fill="#21152F" opacity=".10"/>
+
+            
+            <rect x="210" y="80" width="80" height="90"
+                rx="12" fill="#B79B7A"/>
+
+            <rect x="170" y="155"
+                width="160" height="285"
+                rx="30" fill="url(#packaging)"/>
+
+            <rect x="185" y="230"
+                width="130" height="120"
+                rx="5" fill="white" opacity=".45"/>
+
+            <text x="250" y="280"
+                text-anchor="middle"
+                font-family="Georgia"
+                font-size="22" fill="#392746">
+                LUMORA
+            </text>
+
+            <text x="250" y="310"
+                text-anchor="middle"
+                font-size="12" fill="#392746">
+                SKINCARE
+            </text>
+        
+
+            <text x="250" y="485"
+                text-anchor="middle"
+                font-family="Georgia"
+                font-size="24"
+                letter-spacing="5"
+                fill="#392746">
+                LUMORA
+            </text>
+
+            <text x="250" y="520"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="15"
+                fill="#392746">
+                Rose Water Face Mist
+            </text>
+
+        </svg>
+    

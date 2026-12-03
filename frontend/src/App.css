@@ -2821,3 +2821,99 @@
     }
 
 }
+/* PHASE 9 — FINAL UI POLISH */
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#root > main {
+    flex: 1;
+    width: 100%;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.section-container {
+    width: 100%;
+    max-width: 1600px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.product-image img {
+    object-fit: contain;
+}
+
+.product-image {
+    aspect-ratio: 1 / 1;
+    height: auto;
+}
+
+.details-image img {
+    object-fit: contain;
+}
+
+.primary-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.nav-links a:hover {
+    color: #8957c7;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C6B0DE;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F8F5FC;
+}
+
+@media (max-width: 550px) {
+
+    .product-image {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .product-info h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .primary-button {
+        white-space: normal;
+    }
+
+}

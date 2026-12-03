@@ -1,0 +1,119 @@
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 500 560">
+
+            <defs>
+                <linearGradient id="packaging"
+                    x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#FFFFFF"/>
+                    <stop offset="1" stop-color="#C57898"/>
+                </linearGradient>
+            </defs>
+
+            <rect width="500" height="560"
+                fill="#F8DCE8"/>
+
+            <circle cx="250" cy="245" r="190"
+                fill="white" opacity=".22"/>
+
+            <ellipse cx="250" cy="442"
+                rx="160" ry="20"
+                fill="#21152F" opacity=".10"/>
+
+            
+            <rect x="80" y="150" width="340" height="280"
+                rx="20" fill="#4B344D"/>
+            
+                <circle
+                    cx="145"
+                    cy="210"
+                    r="25"
+                    fill="#C9A18F"/>
+            
+                <circle
+                    cx="215"
+                    cy="210"
+                    r="25"
+                    fill="#DDB7A7"/>
+            
+                <circle
+                    cx="285"
+                    cy="210"
+                    r="25"
+                    fill="#A67163"/>
+            
+                <circle
+                    cx="355"
+                    cy="210"
+                    r="25"
+                    fill="#855A4F"/>
+            
+                <circle
+                    cx="145"
+                    cy="285"
+                    r="25"
+                    fill="#C9A18F"/>
+            
+                <circle
+                    cx="215"
+                    cy="285"
+                    r="25"
+                    fill="#DDB7A7"/>
+            
+                <circle
+                    cx="285"
+                    cy="285"
+                    r="25"
+                    fill="#A67163"/>
+            
+                <circle
+                    cx="355"
+                    cy="285"
+                    r="25"
+                    fill="#855A4F"/>
+            
+                <circle
+                    cx="145"
+                    cy="360"
+                    r="25"
+                    fill="#C9A18F"/>
+            
+                <circle
+                    cx="215"
+                    cy="360"
+                    r="25"
+                    fill="#DDB7A7"/>
+            
+                <circle
+                    cx="285"
+                    cy="360"
+                    r="25"
+                    fill="#A67163"/>
+            
+                <circle
+                    cx="355"
+                    cy="360"
+                    r="25"
+                    fill="#855A4F"/>
+            
+        
+
+            <text x="250" y="485"
+                text-anchor="middle"
+                font-family="Georgia"
+                font-size="24"
+                letter-spacing="5"
+                fill="#392746">
+                LUMORA
+            </text>
+
+            <text x="250" y="520"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="15"
+                fill="#392746">
+                Nude Eyeshadow Palette
+            </text>
+
+        </svg>
+    
