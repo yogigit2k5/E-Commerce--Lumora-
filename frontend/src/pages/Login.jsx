@@ -33,8 +33,16 @@ function Login() {
     }
 
     if (user) {
-        return <Navigate to="/profile" replace />;
-    }
+
+    return (
+        <Navigate
+            to={user.role === "admin"
+                ? "/admin"
+                : "/profile"}
+            replace
+        />
+    );
+}
 
     const handleSubmit = async (event) => {
 
@@ -45,9 +53,14 @@ function Login() {
 
         try {
 
-            await login({ email, password });
+           const data = await login({ email, password });
 
-            navigate("/profile", { replace: true });
+navigate(
+    data.user.role === "admin"
+        ? "/admin"
+        : "/profile",
+    { replace: true }
+);
 
         } catch (err) {
 

@@ -20,6 +20,7 @@ import { useShop } from "./context/shop";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminLayout from "./components/AdminLayout";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -29,10 +30,16 @@ import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
-
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Orders";
 import OrderSuccess from "./pages/OrderSuccess";
+
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminOrders from "./pages/admin/AdminOrders";
+import AdminCustomers from "./pages/admin/AdminCustomers";
+import AdminReviews from "./pages/admin/AdminReviews";
 
 import "./App.css";
 
@@ -74,7 +81,6 @@ function ShoppingNotification() {
     if (!notice && !error) return null;
 
     return (
-
         <div
             className={error
                 ? "shopping-toast toast-error"
@@ -100,6 +106,10 @@ function AppContent() {
     const navigate = useNavigate();
     const location = useLocation();
 
+    const isAdminPage =
+        location.pathname === "/admin" ||
+        location.pathname.startsWith("/admin/");
+
     useEffect(() => {
 
         if (location.hash) {
@@ -117,7 +127,7 @@ function AppContent() {
 
     }, [location.pathname, location.hash]);
 
-    const handleSearch = (value) => {
+    const handleSearch = value => {
 
         navigate(
             value
@@ -127,12 +137,13 @@ function AppContent() {
     };
 
     return (
-
         <>
 
-            <Navbar onSearch={handleSearch} />
+            {!isAdminPage && (
+                <Navbar onSearch={handleSearch} />
+            )}
 
-            <ShoppingNotification />
+            {!isAdminPage && <ShoppingNotification />}
 
             <Routes>
 
@@ -215,6 +226,49 @@ function AppContent() {
                     }
                 />
 
+                {/* ADMIN ROUTES */}
+
+                <Route
+                    path="/admin"
+                    element={
+                        <ProtectedRoute admin>
+                            <AdminLayout />
+                        </ProtectedRoute>
+                    }
+                >
+
+                    <Route
+                        index
+                        element={<AdminDashboard />}
+                    />
+
+                    <Route
+                        path="products"
+                        element={<AdminProducts />}
+                    />
+
+                    <Route
+                        path="categories"
+                        element={<AdminCategories />}
+                    />
+
+                    <Route
+                        path="orders"
+                        element={<AdminOrders />}
+                    />
+
+                    <Route
+                        path="customers"
+                        element={<AdminCustomers />}
+                    />
+
+                    <Route
+                        path="reviews"
+                        element={<AdminReviews />}
+                    />
+
+                </Route>
+
                 <Route
                     path="*"
                     element={
@@ -233,13 +287,12 @@ function AppContent() {
                             </Link>
 
                         </main>
-
                     }
                 />
 
             </Routes>
 
-            <Footer />
+            {!isAdminPage && <Footer />}
 
         </>
     );

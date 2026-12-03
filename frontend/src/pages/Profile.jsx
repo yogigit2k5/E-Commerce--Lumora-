@@ -123,6 +123,30 @@ function Profile() {
                 </button>
 
             </section>
+            {user.role === "admin" && (
+
+    <div className="profile-order-link">
+
+        <div>
+
+            <h3>Administrator Dashboard</h3>
+
+            <p>
+                Manage products, orders, customers and inventory.
+            </p>
+
+        </div>
+
+        <Link
+            to="/admin"
+            className="primary-button"
+        >
+            Open Dashboard
+        </Link>
+
+    </div>
+
+)}
 <div className="profile-order-link">
 
     <div>
