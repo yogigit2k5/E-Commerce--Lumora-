@@ -171,3 +171,42 @@ export const removeFromWishlist = async (productId) => {
 
     return response.data;
 };
+// ORDER APIs
+
+export const getPaymentConfig = async () => {
+    const response = await api.get(
+        "/orders/payment-config"
+    );
+
+    return response.data;
+};
+
+export const placeOrder = async (orderData) => {
+    const response = await api.post(
+        "/orders",
+        orderData
+    );
+
+    return response.data;
+};
+
+export const verifyPayment = async (paymentData) => {
+    const response = await api.post(
+        "/orders/verify-payment",
+        paymentData
+    );
+
+    return response.data;
+};
+
+export const getMyOrders = async () => {
+    const response = await api.get("/orders/my");
+
+    return response.data;
+};
+
+export const getOrderById = async (id) => {
+    const response = await api.get(`/orders/${id}`);
+
+    return response.data;
+};

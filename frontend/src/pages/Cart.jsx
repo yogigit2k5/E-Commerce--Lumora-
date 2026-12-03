@@ -299,21 +299,26 @@ function Cart() {
 
                     )}
 
-                    <button
-                        className="primary-button checkout-button"
-                        disabled
-                        title="Checkout will be available in Phase 7"
-                    >
+        {invalidStock ? (
 
-                        Proceed to Checkout
+    <button
+        className="primary-button checkout-button"
+        disabled
+    >
+        Adjust Cart to Continue
+    </button>
 
-                        <ArrowRight size={18} />
+) : (
 
-                    </button>
+    <Link
+        to="/checkout"
+        className="primary-button checkout-button"
+    >
+        Proceed to Checkout
+        <ArrowRight size={18} />
+    </Link>
 
-                    <small className="checkout-note">
-                        Checkout will be enabled in the next phase.
-                    </small>
+)}
 
                 </aside>
 

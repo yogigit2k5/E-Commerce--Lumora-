@@ -123,7 +123,24 @@ function Profile() {
                 </button>
 
             </section>
+<div className="profile-order-link">
 
+    <div>
+
+        <h3>My Orders</h3>
+
+        <p>View your purchases and delivery status.</p>
+
+    </div>
+
+    <Link
+        to="/orders"
+        className="primary-button"
+    >
+        View Orders
+    </Link>
+
+</div>
             <section className="profile-card">
 
                 <h2>Personal Information</h2>

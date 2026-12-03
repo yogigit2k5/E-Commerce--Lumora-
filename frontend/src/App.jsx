@@ -27,9 +27,12 @@ import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
-
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
+
+import Checkout from "./pages/Checkout";
+import Orders from "./pages/Orders";
+import OrderSuccess from "./pages/OrderSuccess";
 
 import "./App.css";
 
@@ -38,6 +41,13 @@ function ProductPage() {
     const { id } = useParams();
 
     return <ProductDetails key={id} />;
+}
+
+function ConfirmationPage() {
+
+    const { id } = useParams();
+
+    return <OrderSuccess key={id} />;
 }
 
 function ShoppingNotification() {
@@ -88,7 +98,6 @@ function ShoppingNotification() {
 function AppContent() {
 
     const navigate = useNavigate();
-
     const location = useLocation();
 
     useEffect(() => {
@@ -110,16 +119,11 @@ function AppContent() {
 
     const handleSearch = (value) => {
 
-        if (value) {
-
-            navigate(
-                `/shop?search=${encodeURIComponent(value)}`
-            );
-
-        } else {
-
-            navigate("/shop");
-        }
+        navigate(
+            value
+                ? `/shop?search=${encodeURIComponent(value)}`
+                : "/shop"
+        );
     };
 
     return (
@@ -185,6 +189,33 @@ function AppContent() {
                 />
 
                 <Route
+                    path="/checkout"
+                    element={
+                        <ProtectedRoute>
+                            <Checkout />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/orders"
+                    element={
+                        <ProtectedRoute>
+                            <Orders />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/order-success/:id"
+                    element={
+                        <ProtectedRoute>
+                            <ConfirmationPage />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="*"
                     element={
 
@@ -202,6 +233,7 @@ function AppContent() {
                             </Link>
 
                         </main>
+
                     }
                 />
 

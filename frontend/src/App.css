@@ -2442,3 +2442,382 @@
     }
 
 }
+/* ==============================
+   CHECKOUT
+============================== */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-card {
+    background: white;
+    border: 1px solid #eee7f2;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.checkout-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.checkout-card h2 svg {
+    color: var(--primary);
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    border: 1px solid #e5dbee;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.payment-option.selected {
+    border-color: #8957c7;
+    background: #f8f2fd;
+}
+
+.payment-option input {
+    accent-color: var(--primary);
+}
+
+.payment-option svg {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.payment-option strong {
+    font-size: 14px;
+}
+
+.payment-option p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee7f2;
+}
+
+.checkout-product small {
+    color: var(--muted);
+}
+
+.secure-payment-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+
+/* ==============================
+   PROFILE ORDER LINK
+============================== */
+
+.profile-order-link {
+    padding: 24px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: white;
+    border: 1px solid #eee7f2;
+    border-radius: 15px;
+}
+
+.profile-order-link h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.profile-order-link p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   ORDER HISTORY
+============================== */
+
+.order-list {
+    max-width: 950px;
+    margin: auto;
+}
+
+.history-card {
+    background: white;
+    border: 1px solid #eee7f2;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee7f2;
+}
+
+.history-header h3 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.history-header small,
+.history-header p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.history-header p {
+    margin-top: 10px;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f0e7fa;
+    color: #7548b2;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.history-product {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee7f2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.history-product p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.tracking-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 25px 0;
+    background: #faf7fd;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.tracking-step {
+    color: #a49aaf;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.tracking-step.complete {
+    color: #8957c7;
+    font-weight: 600;
+}
+
+.history-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 15px;
+}
+
+.history-footer h3 {
+    margin-top: 7px;
+}
+
+.history-footer small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.history-footer .details-back {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   ORDER CONFIRMATION
+============================== */
+
+.confirmation-page {
+    min-height: 85vh;
+    padding: 45px 20px;
+    background: linear-gradient(
+        135deg,
+        #f8f0ff,
+        #e9ddfb,
+        #f9e3ec
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirmation-card {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 24px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 50px #21152f15;
+}
+
+.confirmation-icon {
+    width: 95px;
+    height: 95px;
+    background: #e5f7eb;
+    color: #39834f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+}
+
+.confirmation-icon.pending {
+    background: #fff4d9;
+    color: #a77a20;
+}
+
+.confirmation-card h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.confirmation-message {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.confirmation-details {
+    background: #faf7fd;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.confirmation-address {
+    text-align: left;
+    border: 1px solid #eee7f2;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.confirmation-address h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.confirmation-address p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 25px;
+}
+
+
+/* ==============================
+   CHECKOUT RESPONSIVENESS
+============================== */
+
+@media (max-width: 900px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .checkout-card {
+        padding: 20px;
+    }
+
+    .payment-option {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .payment-option strong {
+        font-size: 12px;
+    }
+
+    .payment-option p {
+        font-size: 11px;
+    }
+
+    .confirmation-card {
+        padding: 25px;
+    }
+
+    .confirmation-details {
+        padding: 15px;
+    }
+
+    .history-card {
+        padding: 18px;
+    }
+
+    .tracking-step {
+        font-size: 9px;
+    }
+
+    .profile-order-link {
+        flex-wrap: wrap;
+    }
+
+}
