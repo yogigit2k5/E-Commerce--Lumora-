@@ -21,7 +21,10 @@ import {
     createReview
 } from "../services/api";
 
-import { getProductImage } from "../services/productImages";
+import {
+    getProductImage,
+    getProductAlt
+} from "../services/productImages";
 import ProductCard from "../components/ProductCard";
 
 function ProductDetails() {
@@ -205,13 +208,11 @@ function ProductDetails() {
 
                     {!imageError ? (
 
-                        <img
-                            src={getProductImage(product)}
-                            alt={product.image
-                                ? product.name
-                                : "Beauty product illustration"}
-                            onError={() => setImageError(true)}
-                        />
+                       <img
+    src={getProductImage(product)}
+    alt={getProductAlt(product)}
+    onError={() => setImageError(true)}
+/>
 
                     ) : (
 

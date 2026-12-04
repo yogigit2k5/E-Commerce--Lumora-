@@ -8,7 +8,10 @@ import {
 } from "lucide-react";
 
 import { categoryColors } from "../services/categoryColors";
-import { getProductImage } from "../services/productImages";
+import {
+    getProductImage,
+    getProductAlt
+} from "../services/productImages";
 
 import ShoppingActions from "./ShoppingActions";
 
@@ -56,14 +59,12 @@ function ProductCard({ product }) {
 
                     {!imageError ? (
 
-                        <img
-                            src={getProductImage(product)}
-                            alt={product.image
-                                ? product.name
-                                : `${category} illustration`}
-                            loading="lazy"
-                            onError={() => setImageError(true)}
-                        />
+                       <img
+    src={getProductImage(product)}
+    alt={getProductAlt(product)}
+    loading="lazy"
+    onError={() => setImageError(true)}
+/>
 
                     ) : (
 

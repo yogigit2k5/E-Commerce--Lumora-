@@ -176,45 +176,36 @@ function Home({ search }) {
 
                 </div>
 
-                <div className="hero-visual"
-                    aria-hidden="true">
+                <div className="hero-visual hero-photo-display">
 
-                    <div className="hero-orb" />
+    <div className="hero-photo hero-photo-left">
+        <img
+            src="/products/vitamin-c-glow-serum.webp"
+            alt="LUMORA Vitamin C Glow Serum"
+        />
+    </div>
 
-                    <Sparkles
-                        className="hero-sparkle sparkle-one"
-                        size={40}
-                    />
+    <div className="hero-photo hero-photo-center">
+        <img
+            src="/products/rose-water-face-mist.webp"
+            alt="LUMORA Rose Water Face Mist"
+            fetchPriority="high"
+        />
+    </div>
 
-                    <Sparkles
-                        className="hero-sparkle sparkle-two"
-                        size={25}
-                    />
+    <div className="hero-photo hero-photo-right">
+        <img
+            src="/products/ceramide-barrier-cream.webp"
+            alt="LUMORA Ceramide Barrier Cream"
+        />
+    </div>
 
-                    <div className="hero-platform" />
+    <Sparkles
+        className="hero-photo-sparkle"
+        size={32}
+    />
 
-                    <div className="hero-bottle bottle-one">
-                        <span />
-                        <Droplets size={40} />
-                        <strong>LUMORA</strong>
-                        <small>GLOW SERUM</small>
-                    </div>
-
-                    <div className="hero-bottle bottle-two">
-                        <span />
-                        <Flower2 size={38} />
-                        <strong>LUMORA</strong>
-                        <small>ROSE MIST</small>
-                    </div>
-
-                    <div className="hero-bottle bottle-three">
-                        <span />
-                        <Sparkles size={28} />
-                        <strong>LUMORA</strong>
-                        <small>DAILY GLOW</small>
-                    </div>
-
-                </div>
+</div>
 
             </section>
 

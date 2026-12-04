@@ -13,7 +13,8 @@ import {
 import { useShop } from "../context/shop";
 
 import {
-    getProductImage
+    getProductImage,
+    getProductAlt
 } from "../services/productImages";
 
 function Cart() {
@@ -147,13 +148,13 @@ function Cart() {
                                 >
 
                                     <img
-                                        src={getProductImage(product)}
-                                        alt={product.name}
-                                        onError={e => {
-                                            e.currentTarget.style.display =
-                                                "none";
-                                        }}
-                                    />
+    src={getProductImage(product)}
+    alt={getProductAlt(product)}
+    onError={e => {
+        e.currentTarget.onerror = null;
+        e.currentTarget.src = "/products/placeholder.webp";
+    }}
+/>
 
                                 </Link>
 
