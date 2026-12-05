@@ -23,7 +23,14 @@ import {
     getProducts,
     getCategories
 } from "../services/api";
-
+const categoryPhotos = {
+    "Skincare": "/products/rose-water-face-mist.webp",
+    "Makeup": "/products/peach-bloom-blush.webp",
+    "Haircare": "/products/argan-repair-shampoo.webp",
+    "Fragrance": "/products/midnight-bloom-perfume.webp",
+    "Body Care": "/products/coconut-body-butter.webp",
+    "Beauty Tools": "/products/professional-makeup-brush-set.webp"
+};
 const categoryIcons = {
     "Skincare": Droplets,
     "Makeup": Palette,
@@ -141,75 +148,60 @@ function Home({ search }) {
 
             {/* Hero Section */}
 
-            <section className="hero">
+            <section className="hero campaign-hero">
 
-                <div className="hero-content">
+    <div className="campaign-content">
 
-                    <span className="eyebrow">
-                        <Sparkles size={16} />
-                        THE NEW ERA OF BEAUTY
-                    </span>
+        <span className="campaign-eyebrow">
+            BEAUTY · SKINCARE · WELLNESS
+        </span>
 
-                    <h1>
-                        Your beauty.
-                        <br />
-                        Your <em>glow.</em>
-                    </h1>
+        <h1>
+            Glow Naturally,
+            <br />
+            <em>Everyday.</em>
+        </h1>
 
-                    <p>
-                        Discover beauty essentials designed
-                        to celebrate individuality,
-                        confidence and everyday self-care.
-                    </p>
+        <p>
+            Curated beauty essentials for healthy,
+            radiant and confident you.
+        </p>
 
-                    <a
-                        href="#categories"
-                        className="primary-button"
-                    >
-                        Explore Collection
-                        <ArrowRight size={19} />
-                    </a>
+        <Link to="/shop" className="campaign-button">
+            Shop Now
+            <ArrowRight size={22} />
+        </Link>
 
-                    <div className="hero-details">
-                        36 products · 6 beauty categories
-                    </div>
+        <div className="campaign-benefits">
 
-                </div>
+            <div>
+                <Sparkles size={27} />
+                <span>Beauty Essentials</span>
+            </div>
 
-                <div className="hero-visual hero-photo-display">
+            <div>
+                <ShieldCheck size={27} />
+                <span>Secure Checkout</span>
+            </div>
 
-    <div className="hero-photo hero-photo-left">
-        <img
-            src="/products/vitamin-c-glow-serum.webp"
-            alt="LUMORA Vitamin C Glow Serum"
-        />
+            <div>
+                <Truck size={27} />
+                <span>Pan-India Delivery</span>
+            </div>
+
+        </div>
+
     </div>
 
-    <div className="hero-photo hero-photo-center">
+    <div className="campaign-artwork">
         <img
-            src="/products/rose-water-face-mist.webp"
-            alt="LUMORA Rose Water Face Mist"
+            src="/lumora-campaign-hero.webp"
+            alt="LUMORA luxury skincare and makeup collection"
             fetchPriority="high"
         />
     </div>
 
-    <div className="hero-photo hero-photo-right">
-        <img
-            src="/products/ceramide-barrier-cream.webp"
-            alt="LUMORA Ceramide Barrier Cream"
-        />
-    </div>
-
-    <Sparkles
-        className="hero-photo-sparkle"
-        size={32}
-    />
-
-</div>
-
-            </section>
-
-            {/* Store Highlights */}
+</section>
 
             <section className="benefits">
 
@@ -283,10 +275,15 @@ function Home({ search }) {
                                             || "#E8DDF9"
                                     }}
                                 >
-                                    <Icon
-                                        size={39}
-                                        strokeWidth={1.4}
-                                    />
+                                    {categoryPhotos[category.name] ? (
+    <img
+        src={categoryPhotos[category.name]}
+        alt={category.name}
+        loading="lazy"
+    />
+) : (
+    <Icon size={39} strokeWidth={1.4} />
+)}
                                 </div>
 
                                 <h3>{category.name}</h3>
@@ -313,26 +310,20 @@ function Home({ search }) {
             >
 
                 <div className="section-heading">
+    <span className="section-label">
+        DISCOVER YOUR BEAUTY RITUAL
+    </span>
 
-                    <span className="section-label">
-                        THE LUMORA COLLECTION
-                    </span>
+    <h2>
+        Beauty for <em>every mood.</em>
+    </h2>
 
-                    <h2>
-                        {search
-                            ? `Results for "${search}"`
-                            : selectedCategory
-                                ? categories.find(
-                                    c => c._id === selectedCategory
-                                )?.name || "Products"
-                                : "Featured Products"}
-                    </h2>
+    <p>
+        Find your favourites. Create your own glow.
+    </p>
+</div>
 
-                    <p>
-                        Discover your next beauty favourite.
-                    </p>
-
-                </div>
+               
 
                 {selectedCategory && (
                     <button
